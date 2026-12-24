@@ -1,8 +1,17 @@
- ### **AI Video Interviewer**
+# AI Video Interviewer
 
 An AI that parses a real JD + resume + GitHub repos into a recruiter-approved question plan, joins a LiveKit video call as a face + voice (Gemini Live + a 2D lip-synced avatar), interviews the candidate live with adaptive follow-ups and instant barge-in, produces an evidence-quote-backed scorecard, and exposes everything through an MCP server for Claude Desktop.
 
 JD chosen: **#1 — Junior AI Engineer, Northwind Labs, Karachi (0–2 yrs)**. Stack is locked in `PRD.md` §2 (LangGraph + SQLite checkpointer, Gemini Live pinned to `gemini-2.5-flash-native-audio-preview-12-2025`, Groq for offline parsing/scoring, fastmcp, reportlab).
+
+## Reliability and evaluation
+
+- **Human approval before anything runs:** the prep pipeline is a LangGraph graph with a `SqliteSaver` checkpointer. It pauses at a human-in-the-loop gate where a recruiter approves, edits or rejects the question plan, and a dropped session resumes from the same `thread_id` (`src/graph.py`, details in `ARCHITECTURE.md`).
+- **Guardrails:** a two-layer filter (regex first, then a Groq classifier for indirect phrasings) blocks banned interview topics such as age, religion or marital status (`src/guardrails/banned_questions.py`). A "no quote, no score" check rejects any scorecard competency whose evidence quote is not found in the transcript (`src/guardrails/evidence_check.py`).
+- **Evals with hard cases:** `evals/run_evals.py` scores five synthetic personas (strong, nervous, average, bluffer, weak). The scorer put strong first and weak last, but ranked the confident **bluffer second**, above average and nervous, in both runs. `evals/results.md` reports this failure and why the evidence check cannot catch it (it checks that a quote is real, not that the answer is correct), instead of tuning the rubric to pass.
+- **Measured latency:** barge-in (from the candidate starting to speak to the agent going quiet) was measured in live sessions at 24 to 624 ms over 4 interrupts, all under the 1200 ms target (`output/interrupt_latency.json`).
+- **Known limits stated plainly:** no tool calls during the live call (a deliberate tradeoff for stability), a pinned Gemini Live model, and an amplitude-driven rather than phoneme-driven avatar. See `ARCHITECTURE.md`.
+- **Tests:** pytest covers the guardrails, the scorer and the MCP server (`tests/`).
 
 ## Setup (from a clean clone)
 
