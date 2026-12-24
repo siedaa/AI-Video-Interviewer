@@ -7,7 +7,7 @@
 
 An AI agent that: (1) offline, parses a JD + resume + the candidate's real GitHub repos into a question plan a human recruiter approves; (2) live, joins a video call as a face+voice, interviews the candidate for 8+ minutes, adapts follow-up depth to answer quality, and stops instantly when interrupted; (3) after the call, produces a scorecard where every score is backed by a real transcript quote; (4) exposes all of this through an MCP server usable from Claude Desktop.
 
-Full spec: see the uploaded `FirstRound-Final-Test.pdf` — this PRD translates that spec into a build order and locks in the stack so we don't re-litigate decisions every session.
+Full spec: the take-home brief this project was built for (kept out of the repo, since it is not mine to publish). This PRD translates that spec into a build order and locks in the stack so we don't re-litigate decisions every session.
 
 **Chosen JD:** #1 — Junior AI Engineer, Northwind Labs, Karachi (0–2 yrs). Probes: Python fundamentals, LangChain/LangGraph, RAG, Git/REST, one shipped project.
 
